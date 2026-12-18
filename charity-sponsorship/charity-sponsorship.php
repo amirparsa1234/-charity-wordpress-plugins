@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Child Sponsorship Manager
  * Description: مدیریت سرپرستی کودکان روی ووکامرس (تعهد ماهانه، پیگیری، پیامک صف‌دار، داشبورد کاربر)
- * Author: You
+ * Author: AmirparsaBarghamadi
  * Version: 1.0.0
  */
 

@@ -3,7 +3,7 @@
  * Plugin Name: Charity Donation History
  * Description: نمایش سوابق کمک‌ها از Gravity Forms و WooCommerce برای هر کاربر، بدون تغییر در دیتابیس آن‌ها.
  * Version: 1.1.0
- * Author: Banihashem Custom
+ * Author: AmirparsaBarghamadi
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

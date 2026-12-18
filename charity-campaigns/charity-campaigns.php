@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Charity Campaigns (Custom Crowdfunding)
  * Description: افزونه کمپین‌های خیریه با هدف مبلغی محدود/نامحدود، آمار کمک‌ها و اتصال به Gravity Forms.
- * Author: You
+ * Author: AmirparsaBarghamadi
  * Version: 1.3.0
  */
 
