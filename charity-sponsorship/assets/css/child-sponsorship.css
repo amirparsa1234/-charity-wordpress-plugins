@@ -1,0 +1,521 @@
+/* =========================================================
+   Child Sponsorship — Clean Soft Theme (RTL)
+   File: assets/css/child-sponsorship.css
+   ========================================================= */
+
+:root{
+    --cs-surface:#ffffff;
+    --cs-card:#f8fafc;
+    --cs-border:#e5e7eb;
+    --cs-text:#111827;
+    --cs-muted:#6b7280;
+
+    --cs-primary:#3b82f6;        /* آبی ملایم */
+    --cs-primary-hover:#2563eb;  /* هاور */
+
+    --cs-secondary:#e5e7eb;      /* طوسی */
+    --cs-secondary-hover:#d1d5db;
+
+    --cs-success:#16a34a;
+    --cs-danger:#dc2626;
+
+    --cs-info-bg:#f1f5ff;
+    --cs-info-border:#dbeafe;
+
+    --cs-active-bg:#ecfdf5;
+    --cs-active-border:#a7f3d0;
+
+    --cs-shadow:0 2px 10px rgba(17,24,39,0.06);
+}
+
+/*******************************************
+ *  Wrapper ها (داشبورد، فرم، تاریخچه)
+ *******************************************/
+.cs-sp-dashboard,
+.cs-sp-pledge-form-wrapper,
+.cs-sp-payments-history{
+    max-width:900px;
+    margin:20px auto;
+    padding:16px;
+    background:var(--cs-surface);
+    border:1px solid var(--cs-border);
+    border-radius:12px;
+    box-shadow:var(--cs-shadow);
+    direction:rtl;
+    text-align:right;
+    box-sizing:border-box;
+    font-size:14px;
+    color:var(--cs-text);
+}
+
+.cs-sp-dashboard h2,
+.cs-sp-payments-history h2,
+.cs-sp-pledge-form-wrapper h2{
+    margin:0 0 12px;
+    font-size:1.25rem;
+}
+
+/*******************************************
+ * کارت‌های داشبورد کودکان تحت سرپرستی
+ *******************************************/
+.cs-sp-cards{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.cs-sp-card{
+    border:1px solid var(--cs-border);
+    border-radius:12px;
+    padding:12px;
+    margin-bottom:4px;
+    background:var(--cs-card);
+}
+
+.cs-sp-card-header{
+    display:flex;
+    gap:12px;
+    align-items:center;
+}
+
+.cs-sp-card-image img{
+    max-width:80px;
+    height:auto;
+    border-radius:50%;
+    display:block;
+}
+
+.cs-sp-card-title h3{
+    margin:0 0 4px;
+    font-size:1.05rem;
+}
+
+.cs-sp-card-intro{
+    margin:0;
+    font-size:0.9rem;
+    color:var(--cs-muted);
+    line-height:1.6;
+}
+
+.cs-sp-card-body{
+    margin-top:10px;
+}
+
+.cs-sp-info-row{
+    display:flex;
+    justify-content:space-between;
+    font-size:0.9rem;
+    margin:4px 0;
+    gap:8px;
+}
+
+.cs-sp-info-row span{
+    color:var(--cs-muted);
+}
+
+.cs-sp-info-row strong{
+    color:var(--cs-text);
+}
+
+/* وضعیت دوره */
+.cs-sp-period-status{
+    margin-top:8px;
+    font-size:0.9rem;
+}
+
+.cs-sp-status-paid{ color:var(--cs-success); }
+.cs-sp-status-unpaid,
+.cs-sp-status-missed{ color:var(--cs-danger); }
+
+/* دکمه‌های کارت */
+.cs-sp-card-actions{
+    display:flex;
+    gap:8px;
+    margin-top:10px;
+    flex-wrap:wrap;
+}
+
+/*******************************************
+ * دکمه‌ها
+ *******************************************/
+.cs-sp-btn-primary.button,
+.cs-sp-btn-primary{
+    background:var(--cs-primary);
+    color:#fff !important;
+    border-radius:999px;
+    padding:6px 16px;
+    border:none;
+    cursor:pointer;
+    text-decoration:none;
+    font-size:0.9rem;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.cs-sp-btn-secondary.button,
+.cs-sp-btn-secondary{
+    background:var(--cs-secondary);
+    color:var(--cs-text) !important;
+    border-radius:999px;
+    padding:6px 16px;
+    border:1px solid var(--cs-border);
+    cursor:pointer;
+    text-decoration:none;
+    font-size:0.9rem;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.cs-sp-btn-primary:hover{ background:var(--cs-primary-hover); }
+.cs-sp-btn-secondary:hover{ background:var(--cs-secondary-hover); }
+
+/*******************************************
+ * باکس محصول در صفحه کودک
+ *******************************************/
+.cs-sp-product-box{
+    margin-top:16px;
+    padding:12px;
+    border-radius:10px;
+    background:var(--cs-info-bg);
+    border:1px solid var(--cs-info-border);
+}
+
+.cs-sp-product-box-active{
+    background:var(--cs-active-bg);
+    border-color:var(--cs-active-border);
+}
+
+.cs-sp-product-hint{
+    margin-top:6px;
+    font-size:0.85rem;
+    color:var(--cs-muted);
+}
+
+/*******************************************
+ * فرم تعهد (سرپرستی کودک)
+ *******************************************/
+.cs-sp-pledge-header{
+    display:flex;
+    gap:16px;
+    margin-bottom:16px;
+    align-items:center;
+}
+
+.cs-sp-pledge-header img{
+    max-width:120px;
+    border-radius:16px;
+    display:block;
+}
+
+.cs-sp-form-row{ margin-bottom:14px; }
+
+.cs-sp-form-row label{
+    display:block;
+    margin-bottom:4px;
+    font-weight:600;
+}
+
+/* ورودی عددی + / - */
+.cs-sp-number-input{
+    display:flex;
+    align-items:center;
+    border:1px solid var(--cs-border);
+    border-radius:999px;
+    overflow:hidden;
+    max-width:320px;
+    background:#fff;
+}
+
+.cs-sp-number-input input{
+    flex:1;
+    border:none;
+    text-align:center;
+    padding:6px 4px;
+    font-size:0.95rem;
+    outline:none;
+    min-width:0;
+}
+
+/* واحد داخل فیلد (تومان / هر ماه) */
+.cs-sp-input-suffix{
+    padding:0 10px;
+    font-size:0.8rem;
+    color:var(--cs-muted);
+    white-space:nowrap;
+    border-right:1px solid var(--cs-border);
+}
+
+/* دکمه‌های + و - */
+.cs-sp-number-input button{
+    border:none;
+    background:#f3f4f6;
+    padding:6px 10px;
+    cursor:pointer;
+    font-size:1rem;
+    min-width:34px;
+}
+
+.cs-sp-number-input button:hover{ background:#e5e7eb; }
+
+/* نسخه مبلغ */
+.cs-sp-number-input--amount input{ font-weight:600; }
+
+/* نسخه روز */
+.cs-sp-number-input--day input{ max-width:80px; }
+
+/* مبلغ پیشنهادی */
+.cs-sp-suggested{
+    margin-top:6px;
+    font-size:0.85rem;
+}
+
+.cs-sp-suggested span{ color:var(--cs-muted); }
+
+.cs-sp-suggested-btn{
+    margin:4px 4px 0;
+    padding:4px 10px;
+    border-radius:999px;
+    border:1px solid var(--cs-border);
+    background:#fff;
+    cursor:pointer;
+    font-size:0.85rem;
+}
+
+.cs-sp-suggested-btn:hover{ background:#f5f6f8; }
+
+/* شرایط و ضوابط + آکاردئون */
+.cs-sp-terms{ font-size:0.9rem; }
+
+.cs-sp-terms label{
+    font-weight:400;
+    cursor:pointer;
+}
+
+.cs-sp-terms-accordion{ margin-top:6px; }
+
+.cs-sp-accordion-toggle{
+    background:none;
+    border:none;
+    color:var(--cs-primary);
+    cursor:pointer;
+    font-size:0.9rem;
+    padding:0;
+}
+
+.cs-sp-accordion-toggle:hover{ text-decoration:underline; }
+
+.cs-sp-accordion-content{
+    display:none;
+    margin-top:6px;
+    padding:8px;
+    border-radius:8px;
+    background:#f3f4f6;
+    font-size:0.85rem;
+    line-height:1.7;
+}
+
+/* فرم – دکمه ثبت */
+.cs-sp-form-actions{ margin-top:16px; }
+
+/*******************************************
+ * تاریخچه پرداخت‌ها
+ *******************************************/
+.cs-sp-ph-list{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.cs-sp-ph-item{
+    border-radius:10px;
+    border:1px solid var(--cs-border);
+    padding:10px;
+    background:var(--cs-card);
+}
+
+.cs-sp-ph-header{
+    display:flex;
+    justify-content:space-between;
+    font-size:0.9rem;
+    margin-bottom:6px;
+    gap:10px;
+}
+
+.cs-sp-ph-label{ color:var(--cs-muted); }
+
+.cs-sp-ph-body{ font-size:0.9rem; }
+
+.cs-sp-ph-row{
+    display:flex;
+    justify-content:space-between;
+    margin:2px 0;
+}
+
+.cs-sp-ph-items{
+    margin-top:6px;
+    border-top:1px dashed #cbd5e1;
+    padding-top:4px;
+}
+
+.cs-sp-ph-item-row{
+    display:flex;
+    justify-content:space-between;
+    font-size:0.85rem;
+}
+
+/* صفحه‌بندی */
+.cs-sp-ph-paging,
+.cs-sp-dashboard-pagination{
+    margin-top:12px;
+    text-align:center;
+}
+
+.cs-sp-dashboard-pagination .page-numbers,
+.cs-sp-ph-paging .page-numbers{
+    display:inline-block;
+    padding:4px 8px;
+    margin:0 2px;
+    border-radius:6px;
+    border:1px solid var(--cs-border);
+    font-size:0.85rem;
+    color:var(--cs-text);
+    background:#fff;
+}
+
+.cs-sp-dashboard-pagination .page-numbers.current,
+.cs-sp-ph-paging .page-numbers.current{
+    background:var(--cs-primary);
+    color:#fff;
+    border-color:var(--cs-primary);
+}
+
+/*******************************************
+ * پیام‌ها / نوتیف‌ها
+ *******************************************/
+.cs-sp-notice{
+    padding:8px 10px;
+    background:#fff7ed;
+    border-radius:8px;
+    border:1px solid #fed7aa;
+    margin-bottom:10px;
+    font-size:0.9rem;
+    color:#9a3412;
+}
+
+.cs-sp-notice-success{
+    background:#ecfdf5;
+    border-color:#a7f3d0;
+    color:#065f46;
+}
+
+.cs-sp-errors{
+    margin-bottom:10px;
+    padding:8px 10px;
+    border-radius:8px;
+    background:#fff1f2;
+    border:1px solid #fecdd3;
+    color:#9f1239;
+    font-size:0.9rem;
+}
+
+.cs-sp-errors p{ margin:0 0 4px; }
+
+/* پیام‌های شورت‌کد حساب کاربری */
+.cs-sp-msg{
+    padding:8px 10px;
+    border-radius:8px;
+    margin-bottom:10px;
+    font-size:0.9rem;
+}
+
+.cs-sp-msg-warning{
+    background:#fff7ed;
+    border:1px solid #fed7aa;
+    color:#9a3412;
+}
+
+.cs-sp-msg-success{
+    background:#ecfdf5;
+    border:1px solid #a7f3d0;
+    color:#065f46;
+}
+
+/*******************************************
+ * بخش «کودکان دیگر نیازمند حمایت»
+ *******************************************/
+.cs-sp-random-children h3{
+    margin-top:20px;
+    font-size:1rem;
+}
+
+.cs-sp-random-children .cs-sp-cards{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.cs-sp-random-children .cs-sp-card{
+    flex:1 1 200px;
+}
+
+/*******************************************
+ * ریسپانسیو موبایل
+ *******************************************/
+@media (max-width:600px){
+    .cs-sp-card-header,
+    .cs-sp-pledge-header{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .cs-sp-card-actions{ flex-direction:column; }
+
+    .cs-sp-number-input{ max-width:100%; }
+
+    .cs-sp-ph-header{
+        flex-direction:column;
+        gap:2px;
+    }
+
+    .cs-sp-dashboard,
+    .cs-sp-pledge-form-wrapper,
+    .cs-sp-payments-history{
+        padding:12px;
+        margin:12px auto;
+    }
+}
+
+/*******************************************
+ * پیام‌های عملیات (لغو تعهد و ...)
+ *******************************************/
+.cs-sp-account-notice{
+    margin-bottom:1rem;
+    padding:0.75rem 1rem;
+    border-radius:8px;
+    font-size:0.95rem;
+    line-height:1.8;
+    border:1px solid var(--cs-border);
+    background:#fff;
+}
+
+.cs-sp-account-notice--cancel_ok{
+    background:#ecfdf5;
+    border-color:#a7f3d0;
+    color:#065f46;
+}
+
+.cs-sp-account-notice--cancel_error,
+.cs-sp-account-notice--cancel_invalid,
+.cs-sp-account-notice--cancel_not_found,
+.cs-sp-account-notice--cancel_forbidden{
+    background:#fff1f2;
+    border-color:#fecdd3;
+    color:#9f1239;
+}
+
+
+
+
+

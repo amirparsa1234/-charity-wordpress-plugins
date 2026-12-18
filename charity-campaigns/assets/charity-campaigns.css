@@ -1,0 +1,444 @@
+/* ===== گرید کمپین‌ها ===== */
+
+.charity-campaigns-grid-wrapper {
+    margin: 40px 0;
+}
+
+/*.charity-campaigns-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+}*/
+.charity-campaigns-grid {
+    display: grid;
+    /* هر ستون حداقل 260 و حداکثر حدود 320 پیکسل؛
+       هرچقدر جا داشته باشیم ستون اضافه می‌کند، نه اینکه ستون‌ها رو بی‌نهایت عریض کند */
+    grid-template-columns: repeat(auto-fill, minmax(260px, 320px));
+    gap: 24px;
+    justify-content: center;   /* گرید رو وسط صفحه نگه می‌دارد */
+}
+
+
+.charity-campaign-card {
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.charity-campaign-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.09);
+}
+
+.charity-campaign-thumb img {
+    display: block;
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.charity-campaign-body {
+    padding: 16px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.charity-campaign-title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+.charity-campaign-meta {
+    font-size: 0.85rem;
+    color: #6b6b6b;
+}
+
+.charity-campaign-supporters {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* ===== نوار پیشرفت مشترک ===== */
+
+.charity-progress-wrapper {
+    position: relative;
+    margin-top: 10px;
+}
+
+.charity-progress-track {
+    position: relative;
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background: #edf0f4;
+    overflow: hidden;
+}
+
+/* سه نقطه ابتدای نوار */
+
+.charity-progress-dots {
+    position: absolute;
+    left: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #ff7a00;
+    box-shadow: 6px 0 0 #ff7a00, 12px 0 0 #ff7a00;
+    z-index: 2;
+}
+
+.charity-progress-fill {
+    height: 100%;
+    width: 0;
+    background: #ff7a00;
+    border-radius: inherit;
+    transition: width .35s ease;
+}
+
+.charity-progress-label {
+    position: absolute;
+    top: -24px;
+    transform: translateX(-50%);
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #f9fafb;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #111827;
+    white-space: nowrap;
+}
+
+.charity-progress-text {
+    margin-top: 6px;
+    font-size: 0.8rem;
+    color: #4b5563;
+}
+
+/* هدر بالای نوار در حالت نامحدود */
+
+.charity-progress-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    font-size: 0.8rem;
+}
+
+.charity-progress-header-left {
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #f9fafb;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    font-weight: 600;
+    color: #111827;
+}
+
+.charity-progress-header-right {
+    color: #4b5563;
+}
+
+/* ===== وضعیت کمپین و دکمه‌ها ===== */
+
+.charity-campaign-status {
+    margin-top: 8px;
+}
+
+.charity-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.charity-status.active {
+    background: rgba(56,189,248,0.12);
+    color: #0369a1;
+}
+
+.charity-status.complete {
+    background: rgba(34,197,94,0.14);
+    color: #15803d;
+}
+
+.charity-status.expired {
+    background: rgba(248,113,113,0.12);
+    color: #b91c1c;
+}
+
+.charity-campaign-actions {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.charity-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    border: 1px solid transparent;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+
+.charity-btn.details {
+    background: #ffffff;
+    color: #0f172a;
+    border-color: #e2e8f0;
+}
+
+.charity-btn.details:hover {
+    background: #e2e8f0;
+}
+
+.charity-btn.donate {
+    background: #0ea5e9;
+    color: #ffffff;
+}
+
+.charity-btn.donate:hover {
+    background: #0284c7;
+}
+
+/* دکمه load more */
+
+.charity-campaigns-load-more-wrap {
+    text-align: center;
+    margin-top: 24px;
+}
+
+.charity-campaigns-load-more {
+    border-radius: 999px;
+    padding: 8px 20px;
+    border: none;
+    cursor: pointer;
+    background: #0ea5e9;
+    color: #ffffff;
+    font-size: 0.9rem;
+}
+
+/* ===== صفحه تکی کمپین ===== */
+
+.charity-campaign-single {
+    max-width: 1200px;
+    margin: 32px auto 48px;
+    padding: 16px;
+}
+
+.charity-campaign-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr);
+    gap: 24px;
+    align-items: stretch;
+}
+
+/* تصویر: container کرو + overflow */
+
+.charity-campaign-image {
+    border-radius: 22px;
+    overflow: hidden;
+}
+
+.charity-campaign-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 0;
+}
+
+.charity-campaign-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.charity-campaign-status-strip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.charity-status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.charity-status-badge-active {
+    background: rgba(14,165,233,0.12);
+    color: #0369a1;
+}
+
+.charity-status-badge-done {
+    background: rgba(34,197,94,0.15);
+    color: #166534;
+}
+
+.charity-status-percent {
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.charity-campaign-title {
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 800;
+    line-height: 1.7;
+}
+
+.charity-campaign-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    gap: 12px;
+}
+
+.charity-campaign-stat-box {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    padding: 10px 12px;
+    text-align: center;
+}
+
+.charity-campaign-stat-label {
+    display: block;
+    font-size: 0.75rem;
+    color: #6b7280;
+    margin-bottom: 4px;
+}
+
+.charity-campaign-stat-value {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #111827;
+}
+
+/* نوار پیشرفت داخل ستون خلاصه */
+
+.charity-campaign-progress-wrapper {
+    margin-top: 8px;
+    margin-bottom: 0;
+    position: relative;
+}
+
+/* فرم */
+
+.charity-campaign-form-wrap {
+    margin: 24px 0 32px;
+}
+
+/* تب‌ها */
+
+.charity-campaign-tabs {
+    margin-top: 16px;
+}
+
+.charity-tabs-nav {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 12px;
+    display: flex;
+    gap: 8px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.charity-tabs-nav li {
+    margin: 0;
+}
+
+.charity-tabs-nav a {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: 999px 999px 0 0;
+    font-size: 0.85rem;
+    text-decoration: none;
+    color: #4b5563;
+}
+
+.charity-tabs-nav li.active a {
+    background: #0ea5e9;
+    color: #ffffff;
+}
+
+.charity-tabs-content {
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+    padding: 16px 18px;
+    font-size: 0.95rem;
+    line-height: 1.9;
+}
+
+.charity-tab-pane {
+    display: none;
+}
+
+.charity-tab-pane.active {
+    display: block;
+}
+
+/* سایر کمپین‌ها */
+
+.charity-related-campaigns {
+    margin-top: 36px;
+}
+
+.charity-related-title {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+}
+
+/* ریسپانسیو */
+
+@media (max-width: 960px) {
+
+    .charity-campaign-header {
+        grid-template-columns: 1fr;
+    }
+
+    .charity-campaign-image {
+        order: -1;
+    }
+
+    .charity-campaign-stats {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+    }
+}
+
+@media (max-width: 600px) {
+
+    .charity-campaign-single {
+        padding: 10px;
+    }
+
+    .charity-campaign-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .charity-campaign-title {
+        font-size: 1.2rem;
+    }
+}

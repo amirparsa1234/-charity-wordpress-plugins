@@ -1,0 +1,494 @@
+/* =============================
+   استایل کلی افزونه سرپرستی
+   ============================= */
+
+.cs-sp-dashboard,
+.cs-sp-pledge-form-wrapper,
+.cs-sp-payments-history,
+.cs-sp-random-children {
+    margin: 2rem 0;
+    direction: rtl;
+    text-align: right;
+    font-size: 15px;
+}
+
+/* پیام‌ها / نوتیفیکیشن‌ها */
+
+.cs-sp-notice,
+.cs-sp-msg,
+.cs-sp-errors p {
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: .9rem 1rem;
+    margin: 1rem 0;
+    color: #111827;
+}
+
+.cs-sp-notice-success,
+.cs-sp-msg.cs-sp-msg-success {
+    background: #ecfdf3;
+    border-color: #bbf7d0;
+}
+
+.cs-sp-msg.cs-sp-msg-warning {
+    background: #fffbeb;
+    border-color: #facc15;
+}
+
+/* کارت‌های داشبورد (لیست کودکان تحت سرپرستی) */
+
+.cs-sp-cards {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+}
+
+.cs-sp-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    padding: 1.2rem 1.4rem;
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.03);
+}
+
+.cs-sp-card-header {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+.cs-sp-card-image img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.cs-sp-card-title h2,
+.cs-sp-card-title h3 {
+    margin: 0 0 .3rem 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.cs-sp-card-intro {
+    margin: 0;
+    color: #4b5563;
+    font-size: .9rem;
+    line-height: 1.7;
+}
+
+.cs-sp-card-body {
+    border-top: 1px solid #f3f4f6;
+    padding-top: .8rem;
+    margin-top: .5rem;
+}
+
+.cs-sp-info-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: .35rem;
+    font-size: .9rem;
+}
+
+.cs-sp-info-row span {
+    color: #6b7280;
+}
+
+.cs-sp-info-row strong {
+    color: #111827;
+}
+
+/* وضعیت این دوره در کارت داشبورد */
+
+.cs-sp-period-status {
+    margin-top: .6rem;
+    font-size: .9rem;
+}
+
+.cs-sp-status-paid {
+    background: #ecfdf3;
+    border-radius: 8px;
+    padding: .4rem .6rem;
+    color: #15803d;
+}
+
+.cs-sp-status-unpaid {
+    background: #fefce8;
+    border-radius: 8px;
+    padding: .4rem .6rem;
+    color: #854d0e;
+}
+
+.cs-sp-status-missed {
+    background: #fef2f2;
+    border-radius: 8px;
+    padding: .4rem .6rem;
+    color: #b91c1c;
+}
+
+/* دکمه‌ها در کارت داشبورد */
+
+.cs-sp-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+    margin-top: 1rem;
+}
+
+/* دکمه اصلی: حتما واضح و قابل دید باشد */
+.cs-sp-btn-primary.button,
+.cs-sp-btn-primary.button:visited {
+    background-color: #2563eb !important;
+    color: #ffffff !important;
+    border-radius: 999px;
+    padding: .55rem 1.4rem;
+    border: none;
+    font-weight: 500;
+    box-shadow: 0 4px 8px rgba(37, 99, 235, 0.25);
+}
+
+.cs-sp-btn-primary.button:hover {
+    background-color: #1d4ed8 !important;
+    color: #ffffff !important;
+}
+
+/* دکمه ثانویه */
+
+.cs-sp-btn-secondary.button,
+.cs-sp-btn-secondary.button:visited {
+    background-color: #ffffff !important;
+    color: #374151 !important;
+    border-radius: 999px;
+    padding: .5rem 1.3rem;
+    border: 1px solid #d1d5db !important;
+    box-shadow: none;
+}
+
+.cs-sp-btn-secondary.button:hover {
+    background-color: #f3f4f6 !important;
+}
+
+/* =============================
+   فرم سرپرستی (my-account?child_id=)
+   ============================= */
+
+.cs-sp-pledge-form-wrapper {
+    background: #ffffff;
+    border-radius: 18px;
+    border: 1px solid #e5e7eb;
+    padding: 1.6rem 1.8rem;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.04);
+}
+
+.cs-sp-pledge-header {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    margin-bottom: 1.4rem;
+}
+
+.cs-sp-pledge-header .cs-sp-card-image img {
+    width: 110px;
+    height: 110px;
+    border-radius: 16px;
+    object-fit: cover;
+}
+
+.cs-sp-pledge-header h2 {
+    margin: 0 0 .4rem 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.cs-sp-pledge-header p {
+    margin: 0;
+    color: #4b5563;
+    line-height: 1.8;
+    font-size: .95rem;
+}
+
+.cs-sp-pledge-form .cs-sp-form-row {
+    margin-bottom: 1.2rem;
+}
+
+.cs-sp-pledge-form label {
+    display: block;
+    margin-bottom: .35rem;
+    font-weight: 500;
+    color: #111827;
+}
+
+/* اینپوت عددی + / -  */
+
+.cs-sp-number-input {
+    display: flex;
+    align-items: center;
+    border-radius: 999px;
+    border: 1px solid #d1d5db;
+    background: #ffffff;
+    overflow: hidden;
+    max-width: 430px;
+}
+
+.cs-sp-number-input input[type="text"],
+.cs-sp-number-input input[type="number"] {
+    border: none;
+    outline: none;
+    flex: 1;
+    padding: .55rem .75rem;
+    font-size: 1rem;
+    text-align: center;
+    direction: ltr;
+}
+
+.cs-sp-number-input .cs-sp-input-suffix {
+    padding: 0 .75rem;
+    font-size: .9rem;
+    color: #6b7280;
+}
+
+/* دکمه‌های + و - */
+
+.cs-sp-btn-plus,
+.cs-sp-btn-minus {
+    width: 42px;
+    height: 42px;
+    border: none;
+    background: #f3f4f6;
+    color: #111827;
+    font-size: 1.25rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cs-sp-btn-plus:hover,
+.cs-sp-btn-minus:hover {
+    background: #e5e7eb;
+}
+
+/* مبالغ پیشنهادی */
+
+.cs-sp-suggested {
+    margin-top: .5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    align-items: center;
+    font-size: .85rem;
+    color: #6b7280;
+}
+
+.cs-sp-suggested-btn {
+    border: none;
+    border-radius: 999px;
+    padding: .25rem .8rem;
+    cursor: pointer;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-size: .85rem;
+}
+
+.cs-sp-suggested-btn:hover {
+    background: #dbeafe;
+}
+
+/* شرایط و آکاردئون */
+
+.cs-sp-terms {
+    margin-top: .5rem;
+    font-size: .9rem;
+}
+
+.cs-sp-terms label {
+    font-weight: 400;
+    cursor: pointer;
+}
+
+.cs-sp-terms input[type="checkbox"] {
+    margin-left: .25rem;
+    margin-right: .25rem;
+}
+
+.cs-sp-terms-accordion {
+    margin-top: .5rem;
+}
+
+.cs-sp-accordion-toggle {
+    border: none;
+    background: #eff6ff;
+    color: #1d4ed8;
+    padding: .4rem .9rem;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: .85rem;
+}
+
+.cs-sp-accordion-toggle:hover {
+    background: #dbeafe;
+}
+
+.cs-sp-accordion-content {
+    display: none;
+    margin-top: .6rem;
+    padding: .7rem .9rem;
+    border-radius: 10px;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    font-size: .9rem;
+    color: #374151;
+    line-height: 1.8;
+}
+
+/* دکمه ثبت تعهد */
+
+.cs-sp-form-actions {
+    margin-top: 1.2rem;
+}
+
+/* =============================
+   باکس سرپرستی روی صفحه محصول
+   ============================= */
+
+.cs-sp-product-box,
+.cs-sp-product-box-active {
+    margin-top: 1.5rem;
+    border-radius: 14px;
+    padding: 1rem 1.25rem;
+    text-align: right;
+}
+
+/* حالت عادی: هنوز سرپرست نشده */
+
+.cs-sp-product-box {
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+}
+
+.cs-sp-product-hint {
+    margin: .6rem 0 0 0;
+    color: #4b5563;
+    font-size: .9rem;
+}
+
+/* حالت: کاربر سرپرست این کودک است */
+
+.cs-sp-product-box-active {
+    background: #ecfdf3;
+    border: 1px solid #bbf7d0;
+    color: #166534;
+}
+
+.cs-sp-product-box-active p {
+    margin: 0 0 .7rem 0;
+}
+
+/* دکمه داخل باکس محصول حتما واضح باشد */
+.cs-sp-product-box .cs-sp-btn-primary.button,
+.cs-sp-product-box-active .cs-sp-btn-primary.button {
+    display: inline-block;
+    margin-top: .4rem;
+}
+
+/* =============================
+   سوابق پرداخت
+   ============================= */
+
+.cs-sp-payments-history h2 {
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.cs-sp-ph-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+}
+
+.cs-sp-ph-item {
+    border-radius: 14px;
+    border: 1px solid #e5e7eb;
+    background: #ffffff;
+    padding: 1rem 1.2rem;
+}
+
+.cs-sp-ph-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: .6rem;
+    font-size: .9rem;
+    color: #111827;
+}
+
+.cs-sp-ph-label {
+    color: #6b7280;
+    margin-left: .25rem;
+}
+
+.cs-sp-ph-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: .9rem;
+    margin-bottom: .3rem;
+    color: #374151;
+}
+
+.cs-sp-ph-items {
+    margin-top: .4rem;
+    border-top: 1px solid #f3f4f6;
+    padding-top: .4rem;
+    font-size: .85rem;
+}
+
+.cs-sp-ph-item-row {
+    display: flex;
+    justify-content: space-between;
+}
+
+/* =============================
+   «کودکان دیگر نیازمند حمایت»
+   ============================= */
+
+.cs-sp-random-children h3 {
+    margin: 2rem 0 1rem 0;
+    font-size: 1.05rem;
+}
+
+.cs-sp-random-children .cs-sp-cards {
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+}
+
+/* =============================
+   ریسپانسیو
+   ============================= */
+
+@media (max-width: 768px) {
+
+    .cs-sp-pledge-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .cs-sp-pledge-header .cs-sp-card-image img {
+        width: 90px;
+        height: 90px;
+    }
+
+    .cs-sp-number-input {
+        max-width: 100%;
+    }
+
+    .cs-sp-card-header {
+        flex-direction: row-reverse;
+    }
+
+    .cs-sp-ph-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
